@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Data (download link in the README)
+*.csv
+
+# Draft notebook
+vo2max.ipynb
+
+# Secrets, editor and system files
+.env
+.vscode/
+.DS_Store
+Thumbs.db
