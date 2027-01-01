@@ -69,7 +69,9 @@ The full analysis, with code, charts and robustness checks, is in [vo2max_estima
    ```
 3. Open the notebook and run all cells.
 
-**Next step:** an online app where anyone can enter their test results and get an estimate.
+## The app
+
+[index.html](index.html) is a small web page where anyone can enter their test results and get an estimate. It runs entirely in the browser: open the file directly, or host it on any static web server.
 
 **Tools:** Python, pandas, scikit-learn, XGBoost, matplotlib
 

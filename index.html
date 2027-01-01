@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VO2max estimator</title>
+<style>
+  :root { color-scheme: light dark; --blue: light-dark(#1c62b0, #7db4f2); --muted: light-dark(#555, #b5b5b5); }
+  body { font: 1rem/1.5 system-ui, sans-serif; max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; }
+  h1 { line-height: 1.2; margin-bottom: .5rem; }
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+  label { display: grid; gap: .25rem; align-content: start; }
+  input, select, button { font: inherit; padding: .6rem; box-sizing: border-box; width: 100%; }
+  button { grid-column: 1 / -1; border: 0; border-radius: .4rem; background: #1c62b0; color: #fff; font-weight: 600; cursor: pointer; }
+  output { display: block; }
+  output strong { display: block; font-size: 2.5rem; line-height: 1.2; color: var(--blue); }
+  small, footer { color: var(--muted); }
+  a { color: var(--blue); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Estimate your VO2max</h1>
+  <p>Enter the results of a <strong>maximal</strong> running test: flat land, speed increasing gradually until you cannot continue.</p>
+
+  <form>
+    <label>Maximum speed reached (km/h)
+      <input name="speed" type="number" inputmode="decimal" min="8.5" max="22.7" step="any" required></label>
+    <label>Maximum heart rate (bpm)
+      <input name="hr" type="number" inputmode="numeric" min="155" max="226" step="any" aria-describedby="hr-help">
+      <small id="hr-help">Optional, it barely changes the result.</small></label>
+    <label>Age (years)
+      <input name="age" type="number" inputmode="numeric" min="10.8" max="61.6" step="any" required></label>
+    <label>Sex
+      <select name="sex" required><option value="">Choose…</option><option value="0">Male</option><option value="1">Female</option></select></label>
+    <label>Weight (kg)
+      <input name="weight" type="number" inputmode="decimal" min="41.9" max="135" step="any" required></label>
+    <label>Height (cm)
+      <input name="height" type="number" inputmode="decimal" min="151" max="203" step="any" required></label>
+    <button>Estimate</button>
+  </form>
+
+  <output aria-live="polite"></output>
+
+  <h2>How reliable is it?</h2>
+  <p>On people the model had never seen, the average error was 4.5 mL/kg/min, and 63% of estimates were within 5. It tends to overestimate low values (below 40) and underestimate high ones (above 50). Only 15% of the tests came from women.</p>
+  <p>This is a rough guide, not medical advice. A maximal test is demanding: ask a doctor first if you have any health concern.</p>
+</main>
+<footer>
+  <p><small>Your data stays in your browser. <a href="https://github.com/BerMud4X/vo2max-estimation">Method and code</a>. Model trained on <a href="https://doi.org/10.13026/7ezk-j442">treadmill tests from the University of Málaga</a> (CC BY-NC-SA 4.0).</small></p>
+</footer>
+
+<script>
+  // Coefficients of `model` in vo2max_estimation.ipynb, section 5. Input limits are the training-data ranges.
+  // Update both if the model is retrained. A missing heart rate takes the training mean (188).
+  const estimate = ({ speed, hr, age, weight, height, sex }) =>
+    16.524439 + 1.826969 * speed - 0.012723 * (hr || 188) - 0.066840 * age
+    - 0.228283 * weight + 0.127199 * height - 5.280915 * sex;
+
+  // Self-check: the worked example in the README.
+  console.assert(Math.round(estimate({ speed: 17, hr: 190, age: 30, weight: 70, height: 175, sex: 0 })) === 49, 'model check failed');
+
+  const form = document.querySelector('form'), output = document.querySelector('output');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const value = estimate(Object.fromEntries(new FormData(form)));
+    output.innerHTML = `Estimated VO2max<strong>${value.toFixed(0)} mL/kg/min</strong>Typical error: about ±5`;
+  });
+  form.addEventListener('input', () => output.textContent = '');
+</script>
+</body>
+</html>
