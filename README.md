@@ -1,5 +1,7 @@
 # Estimating VO2max without a gas mask
 
+**[Try the app](https://bermud4x.github.io/vo2max-estimation/)**
+
 **VO2max** is the maximum amount of oxygen your body can use during intense exercise, in millilitres per minute and per kilogram of body weight (mL/kg/min). The higher it is, the greater your endurance potential. Measuring it properly requires a laboratory, a gas mask and an analyser.
 
 This project asks a simple question: **how close can we get using only top speed, maximum heart rate, age, weight, height and sex?**
@@ -71,7 +73,7 @@ The full analysis, with code, charts and robustness checks, is in [vo2max_estima
 
 ## The app
 
-[index.html](index.html) is a small web page where anyone can enter their test results and get an estimate. It runs entirely in the browser: open the file directly, or host it on any static web server.
+The [VO2max estimator](https://bermud4x.github.io/vo2max-estimation/) is a small web page ([index.html](index.html)) where anyone can enter their test results and get an estimate. It runs entirely in the browser: you can also open the file directly, or host it on any static web server.
 
 **Tools:** Python, pandas, scikit-learn, XGBoost, matplotlib
 
